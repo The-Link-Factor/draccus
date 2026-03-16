@@ -151,6 +151,8 @@ def decode_dataclass(cls: Type[Dataclass], d: Dict[str, Any], path: Sequence[str
             field_value = get_decoding_fn(field_type)(raw_value, (*path, name))
         except (ParsingError, DecodingError) as e:
             raise e
+        except ImportError as e:
+            raise ImportError
         except Exception as e:
             raise DecodingError(
                 (*path, name),
@@ -188,7 +190,10 @@ def decode_choice_class(cls: Type[T], raw_value: Any, path: Sequence[str]) -> T:
     assert issubclass(cls, ChoiceType)
 
     try:
-        cls.get_choice_name(cls)
+        try:
+            cls.get_choice_name(cls)
+        except ImportError as e:
+            raise e
         # we already know what type we're looking for, so we can just use that
         return decode_dataclass(cls, raw_value)  # type: ignore
     except ValueError:
