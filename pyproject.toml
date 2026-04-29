@@ -3,13 +3,14 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "draccus"
-version = "0.11.11"
+name = "incar_draccus"
+version = "1.0.0"
 authors = [
+  {name = "Jonne van Haastregt", email = "jonne.vanhaastregt@incar-robotics.se"},
   {name = "David Hall", email = "dlwh@cs.stanford.edu"},
   {name = "Siddharth Karamcheti", email = "skaramcheti@cs.stanford.edu"},
 ]
-description = "A slightly opinionated framework for simple dataclass-based configurations based on Pyrallis."
+description = "A fork from draccus with modifications for the incar skill system"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -38,10 +39,6 @@ dev = [
     "syrupy",
 ]
 
-[project.urls]
-homepage = "https://github.com/dlwh/draccus"
-repository = "https://github.com/dlwh/draccus"
-issues = "https://github.com/dlwh/draccus/issues"
 
 [tool.black]
 line-length = 121
