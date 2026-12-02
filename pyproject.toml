@@ -4,16 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "incar_draccus"
-version = "1.0.0"
+version = "1.0.1"
 authors = [
-  {name = "Jonne van Haastregt", email = "jonne.vanhaastregt@incar-robotics.se"},
+  {name = "Jonne van Haastregt"},
   {name = "David Hall", email = "dlwh@cs.stanford.edu"},
   {name = "Siddharth Karamcheti", email = "skaramcheti@cs.stanford.edu"},
+]
+maintainers = [
+  {name = "The Link Factor AB", email = "skill-system@the-link.se"},
 ]
 description = "A fork from draccus with modifications for the incar skill system"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Operating System :: OS Independent",
@@ -68,7 +71,7 @@ ignore = ["A003", "RUF009"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["cache"]
+include = ["draccus*"]
 
 [tool.setuptools.package-data]
 "draccus" = ["py.typed"]
